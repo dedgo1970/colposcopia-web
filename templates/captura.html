@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Captura de Imágenes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AlertifyJS -->
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/alertify.min.css"/>
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/default.min.css"/>
+  <script src="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+  <div class="container max-w-4xl mx-auto py-6 px-4">
+    <!-- Título -->
+    <h1 class="text-3xl font-bold text-center text-blue-700 mb-6">
+      <a href="{{ url_for('index') }}" class="hover:underline">Captura de Imágenes</a>
+    </h1>
+
+    <!-- Selector de Paciente -->
+    <div class="mb-6 w-full max-w-md mx-auto">
+    <label for="paciente" class="block mb-2 text-gray-700 font-semibold text-lg">
+        Seleccione un paciente:
+    </label>
+      <select id="paciente"
+        class="w-full p-3 rounded-xl border border-gray-300 bg-gray-50 shadow-md
+              focus:outline-none focus:ring-4 focus:ring-blue-300 focus:border-blue-500
+              transition-all duration-200 text-gray-700 font-medium">
+        <option value="">-- Selecciona un paciente --</option>
+
+        {% for p in pacientes %}
+          <option value="{{ p['ID_Paciente'] }}"
+                  {% if not p['EsHoy'] %}disabled class="opacity-40"{% endif %}>
+            {{ p['Nombre'] }} {{ p['Apellido_Paterno'] }} {{ p['Apellido_Materno'] }} -
+            {{ p['Fecha_Evaluacion'].strftime('%Y-%m-%d') if p['Fecha_Evaluacion'] else 'Sin fecha' }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <!-- Cámara -->
+    <div class="flex flex-col items-center mb-6">
+      <video id="video" autoplay playsinline class="rounded-lg shadow-md w-full max-w-md bg-black"></video>
+      <button id="btnCapturar" disabled class="mt-4 bg-indigo-600 text-white px-6 py-2 rounded hover:bg-indigo-700">
+        Capturar Imagen
+      </button>
+    </div>
+
+    <!-- Galería de capturas -->
+    <div>
+      <h2 class="text-lg font-semibold text-gray-700 mb-2">Imágenes capturadas:</h2>
+      <div id="galeria" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+        <!-- Serie 1 -->
+        <div class="flex justify-center">
+          <div id="galeria-serie1"
+              class="flex overflow-x-auto gap-2 p-2 border rounded bg-white shadow-inner mb-4 w-[80%] max-w-[600px]">
+          </div>
+        </div>
+        <!-- Serie 2 -->
+        <div class="flex justify-center">
+          <div id="galeria-serie2"
+              class="flex overflow-x-auto gap-2 p-2 border rounded bg-white shadow-inner w-[80%] max-w-[600px]">
+          </div>
+        </div>
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="mt-6 flex justify-center gap-4">
+      <button id="btnROIs" disabled class="bg-indigo-600 text-white px-6 py-2 rounded hover:bg-indigo-700">
+        Seleccionar ROIs
+      </button>
+      <button id="btnIniciarPrueba" disabled class="bg-indigo-600 text-white px-6 py-2 rounded hover:bg-indigo-700">
+        Iniciar Prueba
+      </button>
+      <!-- Temporizador -->
+      <div id="temporizador" class="hidden text-4xl font-bold text-center mt-4 text-red-600"></div>
+    </div>
+
+    <div class="mt-6 flex justify-center gap-4">
+      <button id="btnLugol" class=" hidden bg-yellow-600 text-white px-6 py-2 rounded hover:bg-yellow-700">
+        Foto con Yodo Lugol
+      </button>
+    </div>
+
+    <div class="mt-6 flex justify-center gap-4">
+      <button id="btnGuardarYodo" class="hidden bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700">
+        Guardar Imagen
+      </button>
+    </div>
+
+    <div class="mt-6 flex justify-center gap-4">
+      <button id="btnGuardar" disabled class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700">
+        Guardar Imágenes
+      </button>
+    </div>
+
+    <div class="mt-6 flex justify-center gap-4">
+      <a href="{{ url_for('index') }}" id="btnVolverMenu" class="hidden bg-blue-600 text-white px-7 py-2.5 rounded text-base font-semibold hover:bg-blue-700">
+        Volver al menú
+      </a>
+    </div>
+
+    <!-- Canvas oculto -->
+    <canvas id="canvas" class="hidden"></canvas>
+  </div>
+
+  <!-- Modal para selección de ROIs -->
+  <div id="modalROIs" class="fixed inset-0 bg-black bg-opacity-70 hidden flex items-center justify-center z-50">
+    <div class="bg-white p-4 rounded shadow-lg relative">
+      <button id="btnCancelarROI" class="absolute top-2 right-2 text-gray-500 hover:text-red-600 text-lg font-bold"> ✕ </button>
+      <h2 class="text-xl font-semibold mb-2 text-center">Seleccionar 4 ROIs</h2>
+      
+      <div class="w-full flex justify-center">
+        <canvas id="canvasROIs" class="border border-gray-400 rounded max-w-full h-auto"></canvas>
+      </div>
+            
+      <div class="mt-4 flex justify-center gap-3">
+        <button id="btnBorrarROI" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">Borrar</button>
+        <button id="btnGuardarROI" disabled class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="{{ url_for('static', filename='js/captura.js') }}"></script>
+</body>
+</html>

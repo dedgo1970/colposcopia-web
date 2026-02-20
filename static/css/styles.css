@@ -1,0 +1,122 @@
+/* styles.css */
+
+/* Ajustes adicionales opcionales */
+body {
+    background-color: #f3f4f6; /* bg-gray-100 equivalente */
+    font-family: sans-serif;
+}
+
+/* Formularios */
+input[readonly] {
+    background-color: #e5e7eb; /* gris claro */
+}
+
+/* Ocultar sección ITS por defecto */
+#itsOpciones.hidden {
+    display: none;
+}
+
+
+
+/*Estilos de listado.html*/
+/* === listado_pacientes.css === */
+
+/* Ocultar controles de longitud y filtro */
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter {
+    display: none;
+}
+
+/* Paginación */
+.dataTables_wrapper .dataTables_paginate {
+    text-align:center !important;
+    margin-top:1rem;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    background:#f1f5f9;
+    border:none;
+    color:#1e3a8a;
+    padding:6px 10px;
+    margin:0 3px;
+    border-radius:6px;
+    transition: all 0.2s ease;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background:#2563eb;
+    color:#fff;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background:#2563eb;
+    color:#fff;
+}
+
+/* Hover de filas */
+table.dataTable tbody tr:hover {
+    background:#eff6ff;
+}
+
+/* Encabezado de tabla */
+thead {
+    background: linear-gradient(to right, #2563eb, #1d4ed8);
+    color: white;
+}
+th, td {
+    white-space: nowrap;
+    padding: 8px 10px;
+}
+
+/* Responsividad */
+@media (max-width: 1024px) {
+  table.dataTable td, 
+  table.dataTable th {
+    font-size: 0.85rem;
+    padding: 6px 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  table.dataTable {
+    font-size: 0.8rem;
+  }
+}
+
+/*Estilos de captura*/
+#previewContainer img {
+    width: 150px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+
+/*Estilos para Resultados*/
+  .severity-box {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    font-size: 1.1rem;
+    transition: 0.3s ease;
+  }
+  .sev-low {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 2px solid #2e7d32;
+  }
+  .sev-mid {
+    background: #fff8e1;
+    color: #f9a825;
+    border: 2px solid #f9a825;
+  }
+  .sev-high {
+    background: #ffebee;
+    color: #c62828;
+    border: 2px solid #c62828;
+  }

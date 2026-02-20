@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colposcopia - Menú Principal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+
+<!-- Contenedor central -->
+<div class="max-w-5xl mx-auto p-4">
+
+    <h1 class="text-3xl font-bold text-center text-blue-700 mb-8">Sistema Colposcópico</h1>
+
+    <!-- Menú de opciones -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+        <!-- Registrar Paciente -->
+        <a href="{{ url_for('formulario.formulario') }}" class="block">
+            <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center justify-center hover:scale-105 transition-transform">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-blue-500 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 15c2.5 0 4.847.648 6.879 1.804M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <h2 class="text-xl font-semibold mb-2">Registrar Paciente</h2>
+                <p class="text-gray-500 text-center">Ingreso de datos y antecedentes gineco-obstétricos.</p>
+            </div>
+        </a>
+
+        <!-- Captura de Imágenes -->
+            <a href="{{ url_for('captura.captura') }}" class="block">
+            <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center justify-center hover:scale-105 transition-transform">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-purple-500 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M4 6h16M4 18h16M4 12h16" />
+                </svg>
+                <h2 class="text-xl font-semibold mb-2">Captura de Imágenes</h2>
+                <p class="text-gray-500 text-center">Captura en tiempo real desde cámara web.</p>
+            </div>
+            </a>
+
+        <!-- Resultados -->
+        <a href="{{ url_for('resultados.resultados') }}" class="block">
+            <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center justify-center hover:scale-105 transition-transform">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-green-500 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12h6m-6 4h6M8 2h8l4 4v14H8z" />
+                </svg>
+                <h2 class="text-xl font-semibold mb-2">Resultados</h2>
+                <p class="text-gray-500 text-center">Análisis y visualización de resultados colposcópicos.</p>
+            </div>
+        </a>
+
+
+        <!-- Listado de Pacientes -->
+        <a href="{{ url_for('listado.listado') }}" class="block">
+            <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center justify-center hover:scale-105 transition-transform">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-gray-500 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                        d="M3 7h18M3 12h18M3 17h18M4 21h16a1 1 0 001-1V6a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />
+                </svg>
+                <h2 class="text-xl font-semibold mb-2">Listado de Pacientes</h2>
+                <p class="text-gray-500 text-center">Consulta, búsqueda y control de registros almacenados.</p>
+            </div>
+        </a>
+    </div>
+</div>
+</body>
+<footer class="mt-12 text-center text-gray-600 text-sm py-6">
+    <p class="font-semibold text-gray-700">
+        Desarrollado por: </br> Ing. Diego Brandon García Avendaño
+    </p>
+
+    <p class="mt-1">
+        Contacto:
+        <a href="mailto:25030481m@itesa.edu.mx" class="text-blue-600 hover:underline">
+            25030481m@itesa.edu.mx
+        </a>
+    </p>
+
+    <p class="text-xs mt-3">
+        © {{ current_year }} Sistema Colposcópico — Todos los derechos reservados
+    </p>
+</footer>
+</html>

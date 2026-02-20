@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Listado de Pacientes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/fixedheader/3.4.0/css/fixedHeader.dataTables.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <!-- AlertifyJS -->
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/alertify.min.css"/>
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/default.min.css"/>
+<script src="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script>
+
+</head>
+<body class="bg-gray-100 text-gray-800">
+<div class="container max-w-7xl mx-auto py-6">
+
+  <h1 class="text-2xl sm:text-3xl font-bold text-center text-blue-700 mb-6">
+    <a href="{{ url_for('index') }}" class="hover:underline">Listado de Pacientes</a>
+  </h1>
+
+  <!-- 🔍 Barra de búsqueda personalizada -->
+  <div class="flex flex-col sm:flex-row sm:justify-between items-center mb-4 gap-3">
+    <input type="text" id="buscadorPacientes"
+           placeholder="Buscar paciente..."
+           class="w-full sm:w-1/2 border border-gray-300 rounded-lg px-3 py-2 focus:ring focus:ring-blue-200 focus:outline-none">
+  </div>
+
+  <!-- 🧾 Tabla -->
+  <div class="bg-white rounded-xl shadow p-4 overflow-x-auto">
+    <table id="tablaPacientes" class="min-w-full text-sm">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Apellidos</th>
+          <th>Edad</th>
+          <th>Fecha Nacimiento</th>
+          <th>Gestaciones</th>
+          <th>Partos</th>
+          <th>Abortos</th>
+          <th>FUM</th>
+          <th>Última Citología</th>
+          <th>Vida Sexual</th>
+          <th>ITS</th>
+          <th>ITS Detalle</th>
+          <th>Método</th>
+          <th>Tabaquismo</th>
+          <th>Alcohol</th>
+          <th>Motivo</th>
+          <th>Fecha Evaluación</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in pacientes %}
+        <tr class="border-b">
+          <td>{{ p['ID_Paciente'] or '—' }}</td>
+          <td>{{ p['Nombre'] or '—' }}</td>
+          <td>{{ p['Apellido_Paterno'] }} {{ p['Apellido_Materno'] }}</td>
+          <td>{{ p['Edad'] or '—' }}</td>
+          <td>{{ p['Fecha_Nacimiento'] or '—' }}</td>
+          <td>{{ p['Gestaciones'] or '—' }}</td>
+          <td>{{ p['Partos'] or '—' }}</td>
+          <td>{{ p['Abortos'] or '—' }}</td>
+          <td>{{ p['FUM'] or '—' }}</td>
+          <td>{{ p['Ultima_Citologia'] or '—' }}</td>
+          <td>{{ 'Sí' if p['Vida_Sexual'] and p['Vida_Sexual'] != 'False' else 'No' }}</td>
+          <td>{{ 'Sí' if p['ITS'] and p['ITS'] != 'False' else 'No' }}</td>
+          <td>{{ p['ITS_Detalle'] or '—' }}</td>
+          <td>{{ p['Metodo_Anticonceptivo'] or '—' }}</td>
+          <td>{{ p['Tabaquismo'] or '—' }}</td>
+          <td>{{ p['Alcohol'] or '—' }}</td>
+          <td>{{ p['Motivo'] or '—' }}</td>
+          <td>{{ p['Fecha_Evaluacion'] or '—' }}</td>
+          <td class="text-center">
+            
+          <!-- <button class="editar bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded text-xs" data-id="{{ p['ID_Paciente'] }}">Editar</button> -->
+          <button class="eliminar bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded text-xs" data-id="{{ p['ID_Paciente'] }}">Eliminar</button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-6 flex justify-center gap-3 flex-wrap">
+    <a href="{{ url_for('formulario.formulario') }}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Registrar paciente</a>
+    <a href="{{ url_for('index') }}" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">Volver</a>
+  </div>
+</div>
+
+<!-- JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/fixedheader/3.4.0/js/dataTables.fixedHeader.min.js"></script>
+<script src="{{ url_for('static', filename='js/listado.js') }}"></script>
+</body>
+</html>

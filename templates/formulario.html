@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de Paciente</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+<!-- AlertifyJS -->
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/alertify.min.css"/>
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/default.min.css"/>
+<script src="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script>
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+<div class="max-w-4xl mx-auto p-4">
+    <h1 class="text-3xl font-bold text-center text-blue-700 mb-6">
+      <a href="{{ url_for('index') }}" class="hover:underline">Registro de Paciente</a>
+    </h1>
+
+    <form id="formPaciente" method="POST" class="bg-white rounded-xl shadow-lg p-6 space-y-6">
+
+        <!-- Sección 1: Datos de identificación -->
+        <div class="bg-blue-100 p-4 rounded-lg">
+            <h2 class="font-semibold text-lg mb-3">🧍‍♀️ Datos de identificación</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-3">
+                <div class="flex flex-col">
+                    <label class="text-gray-700 font-medium mb-1">Nombre(s)</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana" class="p-2 rounded border border-gray-300 w-full" required>
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-gray-700 font-medium mb-1">Apellido Paterno</label>
+                    <input type="text" id="apellidoP" name="apellido_p" placeholder="Ej. Ortiz" class="p-2 rounded border border-gray-300 w-full" required>
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-gray-700 font-medium mb-1">Apellido Materno</label>
+                    <input type="text" id="apellidoM" name="apellido_m" placeholder="Ej. Sánchez" class="p-2 rounded border border-gray-300 w-full" required>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="flex flex-col">
+                    <label class="text-gray-700 font-medium mb-1">Fecha de Nacimiento</label>
+                    <input type="date" id="fechaNac" name="fecha_nac" class="p-2 rounded border border-gray-300 w-full" required>
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-gray-700 font-medium mb-1">Edad</label>
+                    <input type="number" id="edad" placeholder="Calculada automáticamente" class="p-2 rounded border border-gray-300 w-full" readonly required>
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-gray-700 font-medium mb-1">ID Paciente</label>
+                    <input type="text" id="idPaciente" placeholder="Generado automáticamente" class="p-2 rounded border border-gray-300 w-full" readonly required>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección 2: Antecedentes gineco-obstétricos -->
+        <div class="bg-green-100 p-4 rounded-lg">
+            <h2 class="font-semibold text-lg mb-3">⚕️ Antecedentes gineco-obstétricos</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-3">
+                <div class="flex flex-col">
+                    <label class="text-gray-700 font-medium mb-1">Gestaciones (G)</label>
+                    <input type="number" name="gestaciones" placeholder="Número total de embarazos" class="p-2 rounded border border-gray-300 w-full" required>
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-gray-700 font-medium mb-1">Partos (P)</label>
+                    <input type="number" name="partos" placeholder="Número de partos" class="p-2 rounded border border-gray-300 w-full" required>
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-gray-700 font-medium mb-1">Abortos (A)</label>
+                    <input type="number" name="abortos" placeholder="Número de abortos" class="p-2 rounded border border-gray-300 w-full" required>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
+                <div class="flex flex-col">
+                    <label class="text-gray-700 font-medium mb-1">Fecha de última menstruación (FUM)</label>
+                    <input type="date" name="fum" class="p-2 rounded border border-gray-300 w-full" required>
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-gray-700 font-medium mb-1">Última citología</label>
+                    <input type="date" name="ultima_citologia" class="p-2 rounded border border-gray-300 w-full" required>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-3 items-center">
+                <div class="flex items-center gap-2">
+                    <input type="checkbox" name="vida_sexual" class="accent-blue-500">
+                    <label class="text-gray-700 font-medium">Vida sexual activa</label>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <input type="checkbox" name="its" class="accent-blue-500">
+                    <label class="text-gray-700 font-medium">Antecedentes de ITS</label>
+                </div>
+
+                <div class="flex flex-col">
+                    <label class="text-gray-700 font-medium mb-1">Seleccione ITS si aplica</label>
+                    <div id="itsOpciones" class="flex flex-col gap-1 hidden">
+                        <label><input type="checkbox" name="its_tipo" value="Clamidia"> Clamidia</label>
+                        <label><input type="checkbox" name="its_tipo" value="Gonorrea"> Gonorrea</label>
+                        <label><input type="checkbox" name="its_tipo" value="Sífilis"> Sífilis</label>
+                        <label><input type="checkbox" name="its_tipo" value="Herpes"> Herpes</label>
+                        <label><input type="checkbox" name="its_tipo" value="VPH"> VPH</label>
+                        <label><input type="checkbox" name="its_tipo" value="Otro"> Otro</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="flex flex-col">
+                    <label class="text-gray-700 font-medium mb-1">Método anticonceptivo actual</label>
+                    <select name="metodo" class="p-2 rounded border border-gray-300 w-full" required>
+                        <option value="">Seleccione...</option>
+                        <option value="Ninguno">Ninguno</option>
+                        <option value="DIU">DIU</option>
+                        <option value="Hormonal">Hormonal</option>
+                        <option value="Preservativo">Preservativo</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col">
+                    <label class="text-gray-700 font-medium mb-1">Tabaquismo</label>
+                    <select name="tabaquismo" class="p-2 rounded border border-gray-300 w-full" required>
+                        <option value="">Seleccione...</option>
+                        <option>No</option>
+                        <option>Ocasional</option>
+                        <option>Semanal</option>
+                        <option>Diario</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col">
+                    <label class="text-gray-700 font-medium mb-1">Consumo de alcohol</label>
+                    <select name="alcohol" class="p-2 rounded border border-gray-300 w-full" required>
+                        <option value="">Seleccione...</option>
+                        <option>No</option>
+                        <option>Ocasional</option>
+                        <option>Semanal</option>
+                        <option>Diario</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección 3: Motivo de la colposcopia -->
+        <div class="bg-yellow-100 p-4 rounded-lg">
+            <h2 class="font-semibold text-lg mb-3">🔬 Motivo de la colposcopia</h2>
+            <div class="flex flex-col">
+                <label class="text-gray-700 font-medium mb-1">Selecciona el motivo</label>
+                <select name="motivo" class="p-2 rounded border border-gray-300 w-full" required>
+                    <option value="">Seleccione...</option>
+                    <option value="Tamizaje">Tamizaje</option>
+                    <option value="Control">Control</option>
+                    <option value="Diagnóstico">Diagnóstico</option>
+                    <option value="Seguimiento">Seguimiento</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Campo oculto para ITS_Detalle -->
+        <div id="hiddenFields"></div>
+
+        <!-- Botones -->
+        <div class="flex flex-col md:flex-row justify-end gap-4 mt-4">
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white p-3 rounded shadow-md">Guardar paciente</button>
+            <a href="{{ url_for('index') }}" class="bg-gray-400 hover:bg-gray-500 text-white p-3 rounded shadow-md text-center">Volver al menú</a>
+        </div>
+
+    </form>
+</div>
+
+<script src="{{ url_for('static', filename='js/formulario.js') }}"></script>
+
+{% with mensajes = get_flashed_messages() %}
+    {% if mensajes %}
+        <script>
+            alertify.success("{{ mensajes[0] }}");
+        </script>
+    {% endif %}
+{% endwith %}
+
+</body>
+</html>

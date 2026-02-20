@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resultados Colposcópicos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+
+  <!-- AlertifyJS -->
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/alertify.min.css"/>
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/default.min.css"/>
+  <script src="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+<div class="container max-w-6xl mx-auto py-6 px-4">
+  <h1 class="text-3xl font-bold text-center text-blue-700 mb-6">
+    <a href="{{ url_for('index') }}" class="hover:underline">Resultados Colposcópicos</a>
+  </h1>
+
+
+  <!-- Selector de paciente -->
+  <div class="mb-6 w-full max-w-md mx-auto">
+    <label for="paciente" class="block mb-2 text-gray-700 font-semibold text-lg">
+      Seleccione un paciente:
+    </label>
+    <select id="paciente" class="w-full p-3 rounded-xl border border-gray-300 bg-gray-50 shadow-md
+        focus:outline-none focus:ring-4 focus:ring-blue-300 focus:border-blue-500 transition-all duration-200 text-gray-700 font-medium">
+      <option value="">-- Selecciona un paciente --</option>
+      {% for p in pacientes %}
+        <option value="{{ p['ID_Paciente'] }}">
+          {{ p['Nombre'] }} {{ p['Apellido_Paterno'] }} {{ p['Apellido_Materno'] }} -
+          {{ p['Fecha_Evaluacion'].strftime('%Y-%m-%d') if p['Fecha_Evaluacion'] else 'Sin fecha' }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+
+    <!-- Contenedor general -->
+  <div class="flex flex-col gap-6">
+
+    <!-- Galería -->
+    <div>
+      <div id="galeria" class="flex overflow-x-auto gap-2 p-2 border rounded bg-white shadow-inner h-40 items-center"></div>
+    </div>
+
+    <!-- Gráfica -->
+    <div class="bg-white p-4 rounded shadow">
+      <h3 class="font-semibold mb-2">Patrones temporales (ROI)</h3>
+
+      <div class="relative w-full h-96 sm:h-[30rem] md:h-[36rem] lg:h-[42rem]">
+        <canvas id="chartPatrones" class="w-full h-full"></canvas>
+      </div>
+
+      <div class="flex justify-center gap-3 mt-3">
+        <button id="zoomIn" class="px-3 py-2 bg-blue-600 text-white rounded">Zoom +</button>
+        <button id="zoomOut" class="px-3 py-2 bg-blue-600 text-white rounded">Zoom −</button>
+        <button id="resetZoom" class="px-3 py-2 bg-gray-600 text-white rounded">Reset</button>
+      </div>
+    </div>
+
+    <div class="my-6 h-1 bg-gray-300 rounded"></div>
+
+    <!-- Indice de Reid -->
+    <div class="bg-white shadow-md rounded-xl p-6 mt-6 border">
+      <h3 class="text-xl font-bold text-center mb-4">Reid Score</h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="font-semibold">Margen</label>
+          <select id="reid_margen" class="mt-1 w-full p-2 border rounded-lg select-indice"></select>
+        </div>
+
+        <div>
+          <label class="font-semibold">Color</label>
+          <select id="reid_color" class="mt-1 w-full p-2 border rounded-lg select-indice"></select>
+        </div>
+
+        <div>
+          <label class="font-semibold">Vasos</label>
+          <select id="reid_vasos" class="mt-1 w-full p-2 border rounded-lg select-indice"></select>
+        </div>
+
+        <div>
+          <label class="font-semibold">Tinción con Yodo</label>
+          <select id="reid_yodo" class="mt-1 w-full p-2 border rounded-lg select-indice"></select>
+        </div>
+
+        <div class="mt-4 text-center py-2 rounded-lg font-bold text-lg">
+        <span id="reid_total"></span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Indice de Swede Score -->
+    <div class="bg-white shadow-md rounded-xl p-6 border">
+      <h3 class="text-xl font-bold text-center mb-4">Swede Score</h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="font-semibold">Aceto-captación</label>
+          <select id="swede_aceto" class="mt-1 w-full p-2 border rounded-lg select-indice"></select>
+        </div>
+
+        <div>
+          <label class="font-semibold">Márgenes</label>
+          <select id="swede_margenes" class="mt-1 w-full p-2 border rounded-lg select-indice"></select>
+        </div>
+
+        <div>
+          <label class="font-semibold">Vasos</label>
+          <select id="swede_vasos" class="mt-1 w-full p-2 border rounded-lg select-indice"></select>
+        </div>
+
+        <div>
+          <label class="font-semibold">Tamaño de la lesión</label>
+          <select id="swede_tamano" class="mt-1 w-full p-2 border rounded-lg select-indice"></select>
+        </div>
+
+        <div>
+          <label class="font-semibold">Tinción con Yodo</label>
+          <select id="swede_yodo" class="mt-1 w-full p-2 border rounded-lg select-indice"></select>
+        </div>
+
+        <div class="mt-4 text-center py-2 rounded-lg font-bold text-lg">
+        <span id="swede_total"></span>
+        </div>
+      </div>
+    </div>
+    
+    <button id="guardar_indices" class="bg-blue-600 text-white px-4 py-2 rounded">
+    Guardar Índices
+    </button>
+
+  </div>
+</div> 
+<script src="{{ url_for('static', filename='js/resultados.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+<script src="{{ url_for('static', filename='js/resultados.js') }}"></script>
+</body>
+</html>
